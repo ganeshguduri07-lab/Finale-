@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Internal HTML Template</title>
+
+  <!-- Internal CSS -->
+  <style>
+    :root { --accent:#2563eb; --muted:#666; --bg:#f8fafc; font-family:Inter, system-ui, sans-serif; }
+    body { margin:0; background:var(--bg); color:#111; }
+    header { background:white; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 1px 6px rgba(0,0,0,.06); }
+    nav a { margin-left:14px; text-decoration:none; color:var(--muted); font-weight:600; }
+    .logo { font-weight:700; color:var(--accent); }
+    .container { max-width:1000px; margin:24px auto; padding:0 16px; }
+    .hero { background:white; border-radius:12px; padding:28px; display:flex; gap:24px; align-items:center; }
+    .hero h1 { margin:0 0 8px 0; font-size:1.6rem; }
+    .hero p { margin:0; color:var(--muted); }
+    .btn { display:inline-block; padding:10px 14px; background:var(--accent); color:white; text-decoration:none; border-radius:8px; margin-top:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px; }
+    .card { background:white; padding:14px; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+    .card h3 { margin:0 0 8px 0; font-size:1rem; }
+    footer { text-align:center; color:var(--muted); padding:20px 10px; margin-top:26px; }
+    @media (max-width:600px){ .hero {flex-direction:column; text-align:center} nav a{margin-left:10px} }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">SiteName</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div>
+        <h1>Welcome to SiteName</h1>
+        <p>Your short tagline — clear, friendly, and useful.</p>
+        <a class="btn" href="#products">Explore</a>
+      </div>
+      <img src="https://via.placeholder.com/160" alt="placeholder" style="border-radius:10px;">
+    </section>
+
+    <section id="products" class="grid" aria-label="Items">
+      <article class="card">
+        <h3>Item One</h3>
+        <p style="color:var(--muted); margin:6px 0;">Short description about item one.</p>
+        <strong>₹499</strong>
+      </article>
+
+      <article class="card">
+        <h3>Item Two</h3>
+        <p style="color:var(--muted); margin:6px 0;">Short description about item two.</p>
+        <strong>₹799</strong>
+      </article>
+
+      <article class="card">
+        <h3>Item Three</h3>
+        <p style="color:var(--muted); margin:6px 0;">Short description about item three.</p>
+        <strong>₹299</strong>
+      </article>
+    </section>
+
+    <section id="about" style="margin-top:18px;">
+      <div class="card">
+        <h3>About Us</h3>
+        <p style="color:var(--muted); margin:6px 0;">A crisp sentence about the site or company.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> SiteName · Built with a tiny internal template
+  </footer>
+
+  <!-- Internal JavaScript -->
+  <script>
+    // small helper: set year dynamically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
